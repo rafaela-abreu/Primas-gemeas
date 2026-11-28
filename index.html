@@ -231,8 +231,6 @@ body.intro-active>header,body.intro-active>.hero,body.intro-active>section,body.
 .intro-brand{position:absolute;top:8%;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;text-align:center;font:800 clamp(12px,2vw,17px) 'Nunito',sans-serif;letter-spacing:.36em;color:rgba(255,255,255,.78);text-shadow:0 2px 18px #000}
 .intro-phrase{position:absolute;top:50%;left:50%;width:min(90vw,1000px);transform:translate(-50%,-50%);text-align:center;color:#fff;font:900 clamp(34px,8vw,88px)/1.03 'Nunito',sans-serif;letter-spacing:.02em;text-shadow:0 8px 34px rgba(0,0,0,.72);opacity:0;transition:opacity .45s ease,transform .45s ease}
 .intro-phrase.visible{opacity:1;transform:translate(-50%,-50%) scale(1)}.intro-phrase.final{font-size:clamp(25px,5.1vw,58px);letter-spacing:0}
-.intro-audio-hint{position:absolute;bottom:max(7%,env(safe-area-inset-bottom));padding:10px 16px;border-radius:999px;background:rgba(0,0,0,.48);color:#fff;font:600 14px 'Nunito',sans-serif;text-align:center;opacity:0;transition:opacity .3s;pointer-events:none}
-.intro-gate.needs-gesture .intro-audio-hint{opacity:.92}
 .petals-layer{position:fixed;inset:0;z-index:9998;overflow:hidden;pointer-events:none}.petal{position:absolute;top:-12vh;width:clamp(12px,2vw,24px);height:clamp(18px,2.6vw,32px);border-radius:75% 5% 75% 10%;background:linear-gradient(135deg,#ff9caf,#ed5578 62%,#bd3155);box-shadow:0 2px 10px rgba(172,30,73,.22);animation:petalFall var(--fall-time,2.6s) cubic-bezier(.18,.55,.45,1) forwards;animation-delay:var(--fall-delay,0s)}
 @keyframes petalFall{0%{transform:translate3d(0,-12vh,0) rotate(0deg);opacity:0}12%{opacity:.95}100%{transform:translate3d(var(--drift,40px),112vh,0) rotate(680deg);opacity:.9}}
 .gemstone-video-wrap{max-width:820px;margin:28px auto 0;text-align:center}.gemstone-video{display:block;width:min(100%,400px);max-height:62vh;aspect-ratio:9/16;object-fit:cover;margin:0 auto;border-radius:22px;background:#08080a;box-shadow:0 18px 48px rgba(25,23,27,.28)}.gemstone-caption{margin:14px 0 0;color:#405364;font-weight:700;font-size:16px}
@@ -252,7 +250,6 @@ body.intro-active>header,body.intro-active>.hero,body.intro-active>section,body.
   <button class="skip-intro" id="skipIntro" type="button">Pular intro</button>
   <div class="intro-brand">PRIMAS GÊMEAS</div>
   <div class="intro-phrase" id="introPhrase" aria-live="polite"></div>
-  <div class="intro-audio-hint" id="audioHint">Se o vídeo não iniciar com som, toque na tela para começar.</div>
 </div>
 
 
@@ -487,7 +484,6 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 const introGate=document.getElementById('introGate');
 const introVideo=document.getElementById('introVideo');
 const introPhrase=document.getElementById('introPhrase');
-const audioHint=document.getElementById('audioHint');
 const skipIntro=document.getElementById('skipIntro');
 const introLines=[
   'Magnitude','Poder','Sedução','Irresistível','Paixão','Euforia','Prazer','Fantasia','E','Primas Gêmeas','O Ápice da Elegância da Sedução'
@@ -511,9 +507,16 @@ function beginCaptions(){
   introLines.forEach((_,i)=>introTimers.push(window.setTimeout(()=>showIntroLine(i),Math.max(120,i*interval*1000))));
 }
 async function startIntroWithSound(){
-  introGate.classList.remove('needs-gesture');
-  try{introVideo.muted=false;introVideo.volume=1;await introVideo.play();beginCaptions();}
-  catch{introGate.classList.add('needs-gesture');audioHint.textContent='Toque na tela para assistir à introdução com som.';}
+  introVideo.muted=false;
+  introVideo.volume=1;
+  try{
+    await introVideo.play();
+    beginCaptions();
+  }catch{
+    // Celulares geralmente bloqueiam autoplay audível: iniciar a imagem automaticamente, em silêncio.
+    introVideo.muted=true;
+    try{await introVideo.play();beginCaptions();}catch{}
+  }
 }
 function releaseStore(){
   if(introFinished)return;
@@ -531,7 +534,6 @@ introVideo.addEventListener('timeupdate',()=>{
   const current=Math.min(introLines.length-1,Math.floor(introVideo.currentTime/(interval||1)));
   if(introPhrase.dataset.line!==String(current)){introPhrase.dataset.line=String(current);showIntroLine(current);}
 });
-introGate.addEventListener('click',event=>{if(event.target===skipIntro)return;if(introVideo.paused)startIntroWithSound();});
 skipIntro.addEventListener('click',releaseStore);
 startIntroWithSound();
 
