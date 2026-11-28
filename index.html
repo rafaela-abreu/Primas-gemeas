@@ -233,11 +233,17 @@ body.intro-active>header,body.intro-active>.hero,body.intro-active>section,body.
 .intro-phrase.visible{opacity:1;transform:translate(-50%,-50%) scale(1)}.intro-phrase.final{font-size:clamp(27px,5.1vw,61px);font-weight:600;letter-spacing:0}
 .petals-layer{position:fixed;inset:0;z-index:9998;overflow:hidden;pointer-events:none}.petal{position:absolute;top:-12vh;width:clamp(12px,2vw,24px);height:clamp(18px,2.6vw,32px);border-radius:75% 5% 75% 10%;background:linear-gradient(135deg,#ff9caf,#ed5578 62%,#bd3155);box-shadow:0 2px 10px rgba(172,30,73,.22);animation:petalFall var(--fall-time,2.6s) cubic-bezier(.18,.55,.45,1) forwards;animation-delay:var(--fall-delay,0s)}
 @keyframes petalFall{0%{transform:translate3d(0,-12vh,0) rotate(0deg);opacity:0}12%{opacity:.95}100%{transform:translate3d(var(--drift,40px),112vh,0) rotate(680deg);opacity:.9}}
-.gemstone-video-wrap{max-width:820px;margin:28px auto 0;text-align:center}.gemstone-video{display:block;width:min(100%,400px);max-height:62vh;aspect-ratio:9/16;object-fit:cover;margin:0 auto;border-radius:22px;background:#08080a;box-shadow:0 18px 48px rgba(25,23,27,.28)}.gemstone-caption{margin:14px 0 0;color:#405364;font-weight:700;font-size:16px}
+.gemstone-video-wrap{max-width:820px;margin:28px auto 0;text-align:center}.gemstone-video{display:block;width:min(100%,400px);max-height:62vh;aspect-ratio:9/16;object-fit:cover;margin:0 auto;border-radius:22px;background:#08080a;pointer-events:none;user-select:none;box-shadow:0 18px 48px rgba(25,23,27,.28)}.gemstone-caption{margin:14px 0 0;color:#405364;font-weight:700;font-size:16px}
 .pinterest-seal{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px auto 4px;color:#3d5367;font-size:14px;font-weight:700}.pinterest-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e60023;color:#fff;font:bold 25px Georgia,serif;box-shadow:0 6px 16px rgba(190,25,57,.22)}.pinterest-seal b{color:#17232e}
 #catalogo{scroll-margin-top:90px}#catalogo .sec-title{font-size:clamp(34px,5vw,58px)}#catalogo .chips{margin-top:24px}.perf-grid{margin-top:32px}
 @media(max-width:760px){.intro-video{object-fit:cover}.intro-brand{top:9%;letter-spacing:.22em}.intro-audio-hint{max-width:88vw;font-size:13px}.skip-intro{font-size:13px;padding:10px 15px}.gemstone-video{width:min(100%,340px)}.pinterest-seal{margin-top:8px}}
 @media(prefers-reduced-motion:reduce){.petal{animation-duration:1.2s!important}.intro-gate,.intro-phrase{transition-duration:.01ms!important}}
+
+
+.twins-showcase{width:100%;max-width:none;margin:0 auto;padding:54px 5vw 60px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(145deg,#e7f3ff,#f9fbff 50%,#e4f1ff);border-top:1px solid rgba(55,104,145,.15)}
+.twins-showcase .twins-loop{display:block;width:min(100%,840px);max-height:68vh;aspect-ratio:15/16;object-fit:contain;border-radius:24px;box-shadow:0 24px 60px rgba(49,80,106,.18);pointer-events:none;user-select:none;animation:twins-float 5.2s ease-in-out infinite;will-change:transform}
+.gemstone-video{pointer-events:none;user-select:none}.hero-art{cursor:default}
+@media(max-width:760px){.twins-showcase{padding:38px 5vw}.twins-showcase .twins-loop{width:min(100%,460px);max-height:62vh;border-radius:18px}}
 
 </style>
 </head>
@@ -261,7 +267,7 @@ body.intro-active>header,body.intro-active>.hero,body.intro-active>section,body.
   <nav>
     <div class="links" style="display:flex;gap:26px">
       <a href="#mundo">O Mundo</a>
-      <a href="#catalogo">Perfumes</a>
+      <a href="#catalogo">Comprar</a>
       <a href="#artes">Artes da Sedução</a>
     </div>
     <a class="btn" href="#catalogo">Ver perfumes</a>
@@ -273,11 +279,9 @@ body.intro-active>header,body.intro-active>.hero,body.intro-active>section,body.
 
   <span class="hero-badge fade on">Brasília — DF · Perfumaria autoral</span>
   <div class="hero-art fade on">
-    <video class="twins-loop" autoplay loop muted playsinline preload="auto" aria-label="Vídeo animado das gêmeas em repetição contínua">
-      <source src="media/video-primas-gemeas.mp4" type="video/mp4">
-    </video>
+    <img src="media/primas-gemeas-banner.png" alt="Primas Gêmeas entre rosas">
   </div>
-  <div class="pinterest-seal" role="img" aria-label="Pinterest — inspiração Primas Gêmeas"><span class="pinterest-mark">P</span><span>Pinterest <b>Primas Gêmeas</b></span></div>
+  <div class="pinterest-seal" role="img" aria-label="Marca P"><span class="pinterest-mark">P</span></div>
   <h1 class="fade on">Perfumaria <span class="gold-text">Primas Gêmeas</span></h1>
   <p class="slogan fade on">O ápice da sedução e da elegância</p>
   <div class="hero-cta fade on">
@@ -332,7 +336,7 @@ body.intro-active>header,body.intro-active>.hero,body.intro-active>section,body.
     <button class="chip" data-f="sonho">☁️ Sonhos</button>
   </div>
   <div class="gemstone-video-wrap fade">
-    <video class="gemstone-video" controls playsinline preload="metadata" aria-label="Gemas vermelhas em movimento — vídeo da coleção">
+    <video class="gemstone-video" autoplay loop muted playsinline preload="auto" aria-label="Comercial animado de rubis em repetição contínua">
       <source src="media/gemas-vermelhas.mp4" type="video/mp4">
       Seu navegador não conseguiu reproduzir este vídeo.
     </video>
@@ -375,6 +379,12 @@ body.intro-active>header,body.intro-active>.hero,body.intro-active>section,body.
 </section>
 
 <dialog class="image-viewer" aria-label="Imagem ampliada"><button class="viewer-close" type="button" aria-label="Fechar imagem">Fechar</button><img alt=""></dialog>
+
+<section class="twins-showcase" aria-label="Vídeo das Primas Gêmeas">
+  <video class="twins-loop" autoplay loop muted playsinline preload="auto" aria-label="Vídeo das gêmeas em repetição contínua">
+    <source src="media/video-primas-gemeas.mp4" type="video/mp4">
+  </video>
+</section>
 
 <footer>
   <div>Perfumaria <b style="color:var(--pink-soft)">Primas Gêmeas</b> · Brasília — DF · Telefone: <a href="tel:+5561994431648" style="color:var(--pink-soft)">(61) 99443-1648</a> · <a href="mailto:Glatutecnologia@gmail.com" style="color:var(--pink-soft)">Glatutecnologia@gmail.com</a></div>
