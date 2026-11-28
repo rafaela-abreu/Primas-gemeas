@@ -200,7 +200,7 @@ header nav a:not(.btn){color:#fff;font-size:15px;font-weight:700}
 .hero{padding-top:108px}.hero-art{width:100vw;max-width:none;height:clamp(330px,48vw,560px);margin:24px calc(50% - 50vw) 10px;border-radius:0;background:linear-gradient(90deg,rgba(218,238,255,.88),rgba(255,255,255,.88),rgba(218,238,255,.88));box-shadow:none;display:grid;place-items:center;cursor:zoom-in}
 .hero-art img{height:100%;width:min(100%,880px);object-fit:contain}.hero-art{cursor:default}.hero-art .twins-loop{height:100%;width:min(100%,880px);object-fit:contain;pointer-events:none;user-select:none;animation:twins-float 5.2s ease-in-out infinite;will-change:transform}@keyframes twins-float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-12px) scale(1.015)}}
 .hero h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(40px,6.2vw,76px);font-weight:700;letter-spacing:-.025em;color:#17232e}.hero h1 .gold-text{background:none;color:#17232e;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:600}
-.hero .slogan{color:#344e64;font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(21px,3.2vw,32px);font-style:italic;font-weight:500;letter-spacing:.01em}
+.hero .slogan{color:#344e64;font-family:'Playfair Display',Georgia,serif;font-size:clamp(21px,3.2vw,32px);font-style:italic;font-weight:500;letter-spacing:.01em}
 .hero .slogan::before,.hero .slogan::after{content:none}
 .hero-badge,.kicker{color:#426a8d}.hero-badge{border-color:#a9c6df;background:rgba(255,255,255,.58);font-size:13px}
 section{max-width:1240px;margin:26px auto;border:1px solid rgba(255,255,255,.72);border-radius:30px;background:linear-gradient(145deg,rgba(255,255,255,.46),rgba(215,234,249,.38) 52%,rgba(250,227,236,.30));box-shadow:0 18px 42px rgba(77,109,136,.08)}.kicker{font-size:14px;letter-spacing:2.2px}.sec-title{font-family:'Playfair Display',Georgia,serif;font-size:clamp(34px,4.6vw,54px);font-weight:600;letter-spacing:-.018em;color:#17232e}.sec-title em{color:#5c7fa0}.sec-sub{font-size:18px;color:#405364}
@@ -244,7 +244,17 @@ body.intro-active>header,body.intro-active>.hero,body.intro-active>section,body.
 .twins-showcase .twins-loop{display:block;width:min(100%,840px);max-height:68vh;aspect-ratio:15/16;object-fit:contain;border-radius:24px;box-shadow:0 24px 60px rgba(49,80,106,.18);pointer-events:none;user-select:none;animation:twins-float 5.2s ease-in-out infinite;will-change:transform}
 .gemstone-video{pointer-events:none;user-select:none}.hero-art{cursor:default}
 @media(max-width:760px){.twins-showcase{padding:38px 5vw}.twins-showcase .twins-loop{width:min(100%,460px);max-height:62vh;border-radius:18px}}
-
+/* Acabamento preto piano nas áreas de respiro; fotos e cartões continuam claros para leitura. */
+body{background:radial-gradient(ellipse at 50% -10%,rgba(255,255,255,.12),transparent 38%),linear-gradient(180deg,#222427 0%,#08090a 20%,#151618 57%,#050607 82%,#1b1c1f 100%);color:#f5f6f8}
+.hero{background:radial-gradient(ellipse at 15% 5%,rgba(255,255,255,.96),transparent 46%),linear-gradient(165deg,#edf7ff 0%,#dceeff 58%,#f3f0f7 100%)}
+section{background:linear-gradient(180deg,#25272a 0%,#08090a 48%,#17191c 100%);border-color:rgba(255,255,255,.18);box-shadow:0 20px 48px rgba(0,0,0,.28);color:#f5f6f8}
+section .sec-title{color:#fff}section .sec-title em{color:#e5c158}section .sec-sub{color:#e1e4e8}section .kicker{color:#e5c158}
+.card h3,.perf h3,.art-card .meta b{color:#17232e}
+.art-note{color:#e1e4e8}
+.gemstone-caption{color:#f5f6f8}
+#contato .panel{background:linear-gradient(180deg,#25272a 0%,#08090a 48%,#17191c 100%);box-shadow:inset 0 1px rgba(255,255,255,.2),inset 0 -1px rgba(255,255,255,.12)}#contato h2,#contato p.sub{color:#f5f6f8}.contact-line{color:#e1e4e8}.contact-line a{color:#fff}
+footer{background:linear-gradient(180deg,#25272a 0%,#08090a 48%,#17191c 100%);border-color:rgba(255,255,255,.2);color:#e1e4e8}footer a,footer b,footer .credits,footer .credits strong{color:#fff!important}
+.twins-showcase{background:linear-gradient(180deg,#25272a 0%,#08090a 48%,#17191c 100%);border-color:rgba(255,255,255,.18)}.twins-showcase .twins-loop{box-shadow:0 24px 60px rgba(0,0,0,.48)}
 </style>
 </head>
 <body class="intro-active">
@@ -281,7 +291,6 @@ body.intro-active>header,body.intro-active>.hero,body.intro-active>section,body.
   <div class="hero-art fade on">
     <img src="media/primas-gemeas-banner.png" alt="Primas Gêmeas entre rosas">
   </div>
-  <div class="pinterest-seal" role="img" aria-label="Marca P"><span class="pinterest-mark">P</span></div>
   <h1 class="fade on">Perfumaria <span class="gold-text">Primas Gêmeas</span></h1>
   <p class="slogan fade on">O ápice da sedução e da elegância</p>
   <div class="hero-cta fade on">
