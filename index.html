@@ -26,7 +26,7 @@
 <meta name="twitter:image:alt" content="Foto das gêmeas da Perfumaria Primas Gêmeas">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#14040d;
@@ -275,6 +275,18 @@ footer .footer-contact{display:flex;flex-direction:column;align-items:center;gap
 footer .footer-contact a{display:block;max-width:100%;overflow-wrap:anywhere}
 footer .footer-phone{display:inline-block!important;white-space:nowrap!important}
 
+/* Tipografia arredondada e CTA explícito nos cartões de perfumes. */
+#catalogo .perf{font-family:'Nunito',sans-serif}
+#catalogo .perf h3{font-family:'Nunito',sans-serif;font-size:clamp(21px,2.4vw,25px);font-weight:800;line-height:1.22;letter-spacing:0;color:#17232e}
+#catalogo .perf .form{margin-top:10px;color:#344e64;font-family:'Nunito',sans-serif;font-size:16px;font-weight:700;letter-spacing:.1px;line-height:1.5}
+#catalogo .perf .poem{font-family:'Nunito',sans-serif;font-size:16px;font-style:normal;font-weight:500;line-height:1.6;color:#263b4e}
+#catalogo .perf .swatch-info b{font-family:'Nunito',sans-serif;font-size:15px;font-weight:800}
+#catalogo .perf .swatch-info span{font-family:'Nunito',sans-serif;font-size:13px}
+#catalogo .perf .perf-category{display:inline-flex;align-items:center;margin-top:12px;padding:4px 12px;border:1px solid rgba(190,63,110,.28);border-radius:999px;background:rgba(233,119,157,.16);color:#8c3155;font-family:'Nunito',sans-serif;font-size:14px;font-weight:800;letter-spacing:.2px}
+#catalogo .perf .open-card{display:flex;align-items:center;justify-content:center;margin:16px auto 0;padding:11px 22px;border:0;border-radius:999px;background:linear-gradient(130deg,#d65a89,#bc386c);color:#fff;box-shadow:0 7px 18px rgba(188,56,108,.25);font:800 15px 'Nunito',sans-serif;cursor:pointer;transition:transform .2s,box-shadow .2s,filter .2s}
+#catalogo .perf .open-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(188,56,108,.34);filter:saturate(1.08)}
+#catalogo .perf .open-card:focus-visible{outline:3px solid #8c3155;outline-offset:3px}
+
 </style>
 </head>
 <body class="intro-active">
@@ -433,7 +445,7 @@ footer .footer-phone{display:inline-block!important;white-space:nowrap!important
 
 <script>
 const PERFUMES = [
- {nome:"Pitangas Adocicadas", cat:"doce", forma:"Fasco adornado com várias pitangas douradas",
+ {nome:"Pitangas Adocicadas", cat:"doce", forma:"Frasco adornado com várias pitangas douradas",
   frase:"Pitangas ao sol da manhã, colhidas uma a uma — um beijo frutado que derrete como geleia de sol na pele.",
   cor:"Coral Pitanga", hex:"#FF6F61"},
  {nome:"Plumas Amoritas", cat:"doce", forma:"Frasco em formato de amoras, tampa de coração",
@@ -499,8 +511,9 @@ function render(filter){
     el.className = 'perf fade on';
     el.innerHTML = `
       <div class="glow" style="background:linear-gradient(150deg,${p.hex}44,${p.hex}18 55%,transparent)"></div>
-      <h3 class="serif"><span class="nome" role="button" tabindex="0" style="cursor:pointer;text-decoration:underline dotted rgba(247,200,208,.5);text-underline-offset:5px">${p.nome}</span><span class="arrow">▾</span></h3>
+      <h3 class="serif"><span class="nome">${p.nome}</span><span class="arrow" aria-hidden="true">▾</span></h3>
       <div class="form">${p.forma}</div>
+      <div class="perf-category">${catLabel[p.cat]}</div>
       <div class="reveal">
         <p class="poem">“${p.frase}”</p>
         <div class="swatch-row">
@@ -508,17 +521,19 @@ function render(filter){
           <div class="swatch-info"><b>${p.cor}</b><span>${p.hex}</span></div>
         </div>
       </div>
-      <div class="hint">Toque no quadro para revelar a cor da sedução</div>
-      <div style="margin-top:12px;font-size:11px;letter-spacing:1px;color:var(--gold)">${catLabel[p.cat]}</div>`;
-    const toggle = ()=>{ el.classList.toggle('open');
-      if(el.classList.contains('open')){
+      <button class="open-card" type="button" aria-expanded="false">Abrir cartão</button>`;
+    const openButton = el.querySelector('.open-card');
+    const toggle = ()=>{
+      const isOpen = el.classList.toggle('open');
+      openButton.setAttribute('aria-expanded',String(isOpen));
+      openButton.textContent = isOpen ? 'Fechar cartão' : 'Abrir cartão';
+      if(isOpen){
         el.style.boxShadow = `0 26px 60px ${p.hex}66`; el.style.borderColor = p.hex+'99';
         el.style.background = `linear-gradient(150deg,${p.hex}2e,rgba(255,255,255,.03) 70%)`;
       } else { el.style.boxShadow=''; el.style.borderColor=''; el.style.background=''; }
     };
-    el.querySelector('.nome').addEventListener('click', e=>{ e.stopPropagation(); toggle(); });
-    el.querySelector('.nome').addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();} });
-    el.addEventListener('click', toggle);
+    openButton.addEventListener('click', e=>{ e.stopPropagation(); toggle(); });
+    el.addEventListener('click', e=>{ if(!e.target.closest('.open-card')) toggle(); });
     grid.appendChild(el);
   });
 }
