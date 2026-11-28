@@ -224,7 +224,7 @@ body.intro-active{overflow:hidden}
 body.intro-active>header,body.intro-active>.hero,body.intro-active>section,body.intro-active>dialog,body.intro-active>footer{visibility:hidden}
 .intro-gate{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:hidden;background:#07080a;color:#fff;opacity:1;transition:opacity .85s ease,visibility .85s ease}
 .intro-gate.leaving{opacity:0;visibility:hidden;pointer-events:none}
-.intro-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#050506}
+.intro-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#050506;pointer-events:none;user-select:none}
 .intro-shade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 48%,transparent 20%,rgba(0,0,0,.18) 70%,rgba(0,0,0,.58) 100%);pointer-events:none}
 .skip-intro{position:absolute;top:max(20px,env(safe-area-inset-top));right:max(18px,env(safe-area-inset-right));z-index:3;border:1px solid rgba(255,255,255,.75);border-radius:999px;padding:11px 19px;background:rgba(20,20,24,.38);backdrop-filter:blur(10px);color:#fff;font:700 14px 'Inter',sans-serif;letter-spacing:.035em;cursor:pointer;transition:background .25s,transform .25s}
 .skip-intro:hover{background:rgba(255,255,255,.2);transform:translateY(-1px)}
