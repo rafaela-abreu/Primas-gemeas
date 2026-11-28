@@ -218,7 +218,7 @@ section{max-width:1240px;margin:26px auto;border:1px solid rgba(255,255,255,.72)
 footer{color:#405364;border-color:rgba(55,104,145,.24);font-size:15px}footer a{color:#17232e!important}footer b{color:#17232e!important}.credits{display:grid;gap:4px;margin-top:24px;color:#263b4e}.credits strong{font-size:22px;color:#17232e}.credits b{font-size:19px}.credits span{font-size:15px}
 .video-section{text-align:center;padding-top:48px;padding-bottom:62px}.project-video{display:block;width:min(100%,960px);max-height:70vh;margin:28px auto 0;border-radius:20px;background:#111;box-shadow:0 20px 50px rgba(34,66,94,.2)}
 .image-viewer{position:fixed;inset:0;margin:auto;border:0;border-radius:20px;padding:16px;max-width:min(94vw,1200px);max-height:92vh;background:#f7fbff;box-shadow:0 20px 80px rgba(0,0,0,.45)}.image-viewer::backdrop{background:rgba(11,23,33,.78);backdrop-filter:blur(4px)}.image-viewer img{display:block;max-width:88vw;max-height:78vh;object-fit:contain;border-radius:10px}.viewer-close{display:block;margin:0 0 10px auto;border:0;border-radius:999px;padding:10px 18px;background:#e3f0fb;color:#17232e;font:700 15px 'Inter',sans-serif;cursor:pointer}
-@media(max-width:820px){nav .links{display:none!important}header{padding:10px 4vw}.brand b{font-size:19px}.brand small{font-size:10px}.brand-mark{width:36px;height:36px;font-size:20px}header nav{gap:10px}.btn{padding:11px 16px}.hero-art{height:340px}.hero{padding-top:90px}.art-card .frame{height:290px}}
+@media(max-width:820px){nav .links{display:none!important}header{padding:10px 4vw}.brand b{font-size:19px}.brand small{font-size:10px}.brand-mark{width:36px;height:36px;font-size:20px}header nav{gap:10px}.btn{padding:11px 16px}.hero-art{height:340px}.hero{min-height:auto;padding-top:90px;padding-bottom:24px}.art-card .frame{height:290px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 
@@ -252,6 +252,12 @@ footer{background:linear-gradient(180deg,#25272a 0%,#08090a 48%,#17191c 100%);bo
 footer a,footer b,footer .credits,footer .credits strong{color:#fff!important}
 @media(max-width:820px){.menu-toggle{display:inline-flex!important}nav{gap:8px}nav .links{display:none!important}nav .links.open{position:absolute;top:calc(100% + 8px);right:4vw;display:flex!important;flex-direction:column;align-items:stretch;gap:0!important;min-width:190px;padding:8px;border:1px solid rgba(255,255,255,.2);border-radius:16px;background:linear-gradient(180deg,#25272a 0%,#08090a 48%,#17191c 100%);box-shadow:0 16px 36px rgba(0,0,0,.32)}nav .links.open a{padding:11px 13px;border-radius:9px;color:#fff!important}nav .links.open a:hover{background:rgba(255,255,255,.12)}}
 @media(max-width:390px){.brand b{font-size:17px}.btn{padding:8px 10px}nav{gap:6px}}
+.info-section{display:flex;flex-direction:column;align-items:center;gap:12px;padding:34px 6vw;text-align:center}
+.info-section .sec-title{margin:0;font-size:clamp(28px,4vw,40px)}
+footer .footer-contact{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:100%;font-size:clamp(13px,3.5vw,15px);line-height:1.45}
+footer .footer-contact a{display:block;max-width:100%;overflow-wrap:anywhere}
+footer .footer-phone{display:inline-block!important;white-space:nowrap!important}
+
 </style>
 </head>
 <body class="intro-active">
@@ -294,7 +300,6 @@ footer a,footer b,footer .credits,footer .credits strong{color:#fff!important}
   <p class="slogan fade on">O ápice da sedução e da elegância</p>
   <div class="hero-cta fade on">
     <a class="btn" href="#catalogo">Explorar o catálogo</a>
-    <a class="btn gold" href="https://wa.me/5561994431648" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
   </div>
 </div>
 
@@ -394,8 +399,17 @@ footer a,footer b,footer .credits,footer .credits strong{color:#fff!important}
   </video>
 </section>
 
+<section class="info-section" aria-labelledby="info-heading">
+  <h2 class="sec-title" id="info-heading">Informações</h2>
+  <a class="btn" href="https://wa.me/5561994431648?text=Vim%20pela%20Perfumaria%20Primas%20G%C3%AAmeas%20%20Tirar%20d%C3%BAvidas" target="_blank" rel="noopener">WhatsApp</a>
+</section>
+
 <footer>
-  <div>Perfumaria <b style="color:var(--pink-soft)">Primas Gêmeas</b> · Brasília — DF · Telefone: <a href="tel:+5561994431648" style="color:var(--pink-soft)">(61) 99443-1648</a> · <a href="mailto:Glatutecnologia@gmail.com" style="color:var(--pink-soft)">Glatutecnologia@gmail.com</a></div>
+  <div class="footer-contact">
+    <div>Perfumaria <b>Primas Gêmeas</b> · Brasília — DF</div>
+    <a class="footer-phone" href="tel:+5561994431648">Telefone: (61) 99443-1648</a>
+    <a class="footer-email" href="mailto:Glatutecnologia@gmail.com">Glatutecnologia@gmail.com</a>
+  </div>
   <div class="credits"><span>Projeto Desenvolvido pela</span><strong>GlaTu Tecnologia</strong><span>Engenheira e Arquiteta de Software</span><b>Rafaela Abreu</b></div>
   <div style="margin-top:10px;font-size:11.5px">© <span id="yr"></span> Primas Gêmeas — O ápice da sedução e da elegância. Todos os direitos reservados.</div>
 </footer>
